@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        // 1. Output to console
+        System.out.println("Hello, World!");
+
+        // 2. Variables & Data Types
+        String name = "Alex";
+        int age = 25;
+        double score = 88.5;
+        boolean isActive = true;
+
+        // 3. Conditionals
+        if (score >= 50) {
+            System.out.println(name + " passed.");
+        } else {
+            System.out.println(name + " failed.");
+        }
+
+        // 4. Loops
+        for (int i = 1; i <= 5; i++) {
+            System.out.println("Count: " + i);
+        }
+
+        // 5. Method Call
+        int sum = addNumbers(10, 20);
+        System.out.println("Sum: " + sum);
+
+        // 6. User Input (Optional)
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a number: ");
+        if (scanner.hasNextInt()) {
+            int userNum = scanner.nextInt();
+            System.out.println("You entered: " + userNum);
+        }
+        scanner.close();
+    }
+
+    // Custom Method
+    public static int addNumbers(int a, int b) {
+        return a + b;
+    }
+}
