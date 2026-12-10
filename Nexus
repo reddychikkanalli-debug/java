@@ -1,0 +1,38 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        // 1. Standard Output
+        System.out.println("Hello, World!");
+
+        // 2. User Input
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+        System.out.println("Welcome, " + name + "!");
+
+        // 3. Lists & Loops
+        ArrayList<Integer> numbers = new ArrayList<>();
+        for (int i = 1; i <= 5; i++) {
+            numbers.add(i * 10);
+        }
+
+        System.out.print("Numbers: ");
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+
+        // 4. Calling a Method
+        int sum = addNumbers(15, 25);
+        System.out.println("Sum: " + sum);
+
+        scanner.close();
+    }
+
+    // Helper Method
+    public static int addNumbers(int a, int b) {
+        return a + b;
+    }
+}
