@@ -1,0 +1,58 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class TaskManager {
+    public static void main(String[] args) {
+        ArrayList<String> tasks = new ArrayList<>();
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+
+        System.out.println("=== Simple Java Task Manager ===");
+
+        while (running) {
+            System.out.println("\n1. Add a task");
+            System.out.println("2. View tasks");
+            System.out.println("3. Remove a task");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter task description: ");
+                    String task = scanner.nextLine();
+                    tasks.add(task);
+                    System.out.println("Task added.");
+                    break;
+                case 2:
+                    System.out.println("\nYour Tasks:");
+                    if (tasks.isEmpty()) {
+                        System.out.println("No tasks found.");
+                    } else {
+                        for (int i = 0; i < tasks.size(); i++) {
+                            System.out.println((i + 1) + ". " + tasks.get(i));
+                        }
+                    }
+                    break;
+                case 3:
+                    System.out.print("Enter task number to remove: ");
+                    int index = scanner.nextInt() - 1;
+                    if (index >= 0 && index < tasks.size()) {
+                        System.out.println("Removed: " + tasks.remove(index));
+                    } else {
+                        System.out.println("Invalid task number.");
+                    }
+                    break;
+                case 4:
+                    running = false;
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid option. Try again.");
+            }
+        }
+        scanner.close();
+    }
+}
